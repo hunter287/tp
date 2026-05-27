@@ -49,6 +49,18 @@ export interface ForecastWeek {
   bonusCost: number
 }
 
+/** A period (week or month) flattened to the metrics the dashboard charts/tables show. */
+export interface TimelineRow {
+  period: string // ISO week start "2026-05-18" or month "2026-05"
+  kind: 'history' | 'forecast'
+  visitors: number
+  registrations: number
+  ftd: number
+  activeRakePlayers: number
+  revenue: number
+  netDeposits: number
+}
+
 export type TargetMetric = 'revenue' | 'netDeposits' | 'activeRakePlayers' | 'ftd' | 'registrations'
 
 export const TARGET_METRIC_LABELS: Record<TargetMetric, string> = {
