@@ -3,3 +3,6 @@ dist
 .DS_Store
 *.local
 .vercel
+.playwright-mcp
+dashboard-loaded.png
+*.png
