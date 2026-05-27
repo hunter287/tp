@@ -83,7 +83,7 @@ export function SliderPanel({ params, baseline, onChange, onReset }: Props) {
 
       <section>
         <h3>Монетизация</h3>
-        <Slider label="ARPPU (нед)" value={params.arppu} baseline={baseline.arppu}
+        <Slider label="ARPPU рейка (нед)" value={params.arppu} baseline={baseline.arppu}
           min={0} max={200} step={0.5} format={fmtMoney} onChange={(v) => set({ arppu: v })} />
         <Slider label="Отыгрыш бонусов" value={params.bonusWagerRate} baseline={baseline.bonusWagerRate}
           min={0} max={1} step={0.01} format={(n) => fmtPct(n, 0)} onChange={(v) => set({ bonusWagerRate: v })} />

@@ -20,6 +20,14 @@ describe('deriveBaseline', () => {
     }
   })
 
+  it('uses RAKE-based ARPPU (not blended sheet ARPPU) to avoid double-counting pgp', () => {
+    // blended sheet ARPPU ≈ revenue/active ≈ 34.6; rake-based ≈ rake/active ≈ 17.6
+    const blendedArppu = weeks[0].revenue / weeks[0].activeRakePlayers // ≈ 34.6
+    const rakeArppu = weeks[0].rake / weeks[0].activeRakePlayers // ≈ 17.6
+    expect(p.arppu).toBeGreaterThan(rakeArppu * 0.8)
+    expect(p.arppu).toBeLessThan(blendedArppu * 0.8) // strictly below the blended figure
+  })
+
   it('derives sensible revenue + bonus params', () => {
     expect(p.arppu).toBeGreaterThan(0)
     expect(p.bonusWagerRate).toBeGreaterThanOrEqual(0)

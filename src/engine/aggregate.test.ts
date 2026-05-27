@@ -3,7 +3,7 @@ import { toMonthly, weekToTimeline, forecastToTimeline } from './aggregate'
 import { type TimelineRow, type WeekMetrics, type ForecastWeek } from './types'
 
 const mk = (period: string, revenue: number, ftd: number, active: number): TimelineRow => ({
-  period, kind: 'history', visitors: 0, registrations: 0, ftd, activeRakePlayers: active, revenue, netDeposits: 0,
+  period, kind: 'history', visitors: 0, registrations: 0, ftd, activeRakePlayers: active, revenue, netDeposits: 0, bonusCost: 0,
 })
 
 describe('toMonthly', () => {

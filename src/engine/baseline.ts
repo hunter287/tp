@@ -19,7 +19,11 @@ export function deriveBaseline(weeks: WeekMetrics[]): ScenarioParams {
 
   const visitorToRegConversion = median(recent.map((w) => ratio(w.registrations, w.uniqueVisitors)))
   const regToFtdConversion = median(recent.map((w) => w.ftdConversion))
-  const arppu = median(recent.map((w) => w.arppu))
+  // ARPPU here is RAKE per active player (player-driven revenue), so that
+  //   revenue = activeRakePlayers × arppu + pgpPerWeek
+  // does not double-count pgp/other (the blended sheet ARPPU already includes
+  // pgp, so we deliberately recompute it from rake alone).
+  const arppu = median(recent.map((w) => ratio(w.rake, w.activeRakePlayers)))
   const pgpPerWeek = median(recent.map((w) => w.pgp + w.otherIncome))
   const bonusesIssuedPerWeek = median(recent.map((w) => w.bonusesIssued))
 

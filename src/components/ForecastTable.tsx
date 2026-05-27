@@ -32,6 +32,7 @@ export function ForecastTable({ weekly, monthly }: Props) {
               <th>Рейк-игроки</th>
               <th>Выручка</th>
               <th>Net deposits</th>
+              <th>Стоим. бонусов</th>
             </tr>
           </thead>
           <tbody>
@@ -44,6 +45,7 @@ export function ForecastTable({ weekly, monthly }: Props) {
                 <td>{fmtInt(r.activeRakePlayers)}</td>
                 <td>{fmtMoney(r.revenue)}</td>
                 <td>{fmtMoney(r.netDeposits)}</td>
+                <td>{fmtMoney(r.bonusCost)}</td>
               </tr>
             ))}
           </tbody>

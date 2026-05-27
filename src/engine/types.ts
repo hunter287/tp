@@ -59,6 +59,7 @@ export interface TimelineRow {
   activeRakePlayers: number
   revenue: number
   netDeposits: number
+  bonusCost: number
 }
 
 export type TargetMetric = 'revenue' | 'netDeposits' | 'activeRakePlayers' | 'ftd' | 'registrations'
