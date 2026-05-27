@@ -16,3 +16,10 @@ export function ratio(a: number, b: number, fallback = 0): number {
   if (!Number.isFinite(a) || !Number.isFinite(b) || b === 0) return fallback
   return a / b
 }
+
+/** Add n weeks to an ISO date string ("2026-05-18") and return ISO date. */
+export function isoAddWeeks(iso: string, n: number): string {
+  const d = new Date(iso + 'T00:00:00Z')
+  d.setUTCDate(d.getUTCDate() + n * 7)
+  return d.toISOString().slice(0, 10)
+}
