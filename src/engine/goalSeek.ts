@@ -15,7 +15,7 @@ export interface GoalSeekResult {
   requiredFtd: number
 }
 
-function metricAt(week: ForecastWeek, metric: TargetMetric): number {
+export function metricAt(week: ForecastWeek, metric: TargetMetric): number {
   switch (metric) {
     case 'revenue': return week.revenue
     case 'netDeposits': return week.netDeposits
